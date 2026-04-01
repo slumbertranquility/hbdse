@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Jose Florentino Jr.</title>
+  <style>
+    :root {
+      --bg: #f6f4f7;
+      --card: #ffffff;
+      --text: #4d5687;
+      --muted: #6f78a8;
+      --purple: #7480d8;
+      --purple-soft: #e6d6f4;
+      --blue: #67c9f2;
+      --pink: #ff5aa8;
+      --yellow: #ffc93a;
+      --teal: #20d0b2;
+      --line: #243042;
+      --shadow: 0 18px 40px rgba(86, 96, 150, 0.14);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, ui-rounded, "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      overflow: clip;
+      isolation: isolate;
+    }
+
+    .ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .spark, .confetti {
+      position: absolute;
+      display: block;
+      animation: floaty linear infinite;
+      opacity: 0.8;
+    }
+
+    .spark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.14), 0 0 18px rgba(255,255,255,.9);
+      animation-duration: 4.8s;
+    }
+
+    .confetti {
+      width: 16px;
+      height: 8px;
+      border-radius: 999px;
+      animation-duration: 8s;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 40px 0 24px;
+    }
+
+    .left {
+      padding: 10px 8px 10px 4px;
+      animation: enterLeft .8s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.84);
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 900;
+      line-height: .92;
+      letter-spacing: -0.04em;
+      font-size: clamp(3.1rem, 7vw, 6.2rem);
+      color: #6370bd;
+    }
+
+    .name {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(1.75rem, 4vw, 3.2rem);
+      color: var(--purple);
+    }
+
+    .sub {
+      margin: 24px 0 12px;
+      font-size: clamp(1.15rem, 2vw, 1.85rem);
+      line-height: 1.25;
+      font-weight: 900;
+      color: #5c68b7;
+      max-width: 580px;
+    }
+
+    .desc {
+      margin: 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.35vw, 1.14rem);
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 16px 28px;
+      font-size: 1rem;
+      font-weight: 900;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      box-shadow: var(--shadow);
+    }
+
+    button:hover { transform: translateY(-3px) scale(1.02); }
+    button:active { transform: translateY(0) scale(.985); }
+
+    .primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #fff;
+      color: var(--purple);
+    }
+
+    .note {
+      margin-top: 20px;
+      max-width: 560px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(103,114,188,.12);
+      box-shadow: 0 12px 24px rgba(95, 106, 175, 0.08);
+      font-weight: 700;
+      color: #5e67a0;
+    }
+
+    .dots {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      padding-left: 6px;
+    }
+
+    .dots span {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid var(--purple);
+      opacity: .85;
+    }
+
+    .dots span:last-child { background: var(--purple); }
+
+    .right {
+      animation: enterRight .9s ease both;
+    }
+
+    .scene-shell {
+      position: relative;
+      width: min(640px, 100%);
+      margin-inline: auto;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      contain: layout paint;
+    }
+
+    .scene-shell::before {
+      content: "";
+      position: absolute;
+      inset: 9% 8% 7% 8%;
+      background: var(--purple-soft);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      font-size: clamp(22px, 2.4vw, 34px);
+      line-height: 1;
+      animation: bob 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,.08));
+      z-index: 2;
+    }
+
+    .star.yellow { color: #f5b300; }
+    .star.pink { color: var(--pink); }
+    .star.s1 { top: 6%; left: 25%; }
+    .star.s2 { top: 18%; right: 8%; animation-delay: .8s; }
+    .star.s3 { left: 5%; bottom: 28%; animation-delay: 1.3s; }
+    .star.s4 { right: 4%; bottom: 32%; animation-delay: 1.9s; }
+
+    .svg-wrap {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+      transform-origin: center bottom;
+      animation: gentleBounce 4.8s ease-in-out infinite;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .gift-hover,
+    .cake-hover,
+    .boy-hover {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform .22s ease;
+    }
+
+    .gift-hover:hover { transform: translateY(-8px) rotate(-2deg); }
+    .cake-hover:hover { transform: translateY(-10px) scale(1.02); }
+    .boy-hover:hover { transform: translateY(-6px) scale(1.015); }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 4px 18px 18px;
+      color: #7d86bb;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    .music {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 4;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--purple);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      padding: 0;
+    }
+
+    .burst-layer, .balloon-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .burst-piece {
+      position: absolute;
+      top: -24px;
+      width: 10px;
+      height: 16px;
+      border-radius: 4px;
+      animation: fall linear forwards;
+      opacity: .95;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 48px;
+      height: 60px;
+      border-radius: 50% 50% 48% 48%;
+      box-shadow: inset -8px -12px 0 rgba(255,255,255,.16);
+      animation: rise linear forwards;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -34px;
+      width: 2px;
+      height: 34px;
+      background: rgba(70,70,90,.42);
+    }
+
+    @keyframes enterLeft {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes enterRight {
+      from { opacity: 0; transform: translateY(24px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+
+    @keyframes gentleBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+
+    @keyframes rise {
+      to { transform: translateY(-120vh) translateX(var(--drift, 0px)); }
+    }
+
+    @media (max-width: 980px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-top: 28px;
+      }
+      .left {
+        text-align: center;
+        padding-inline: 10px;
+      }
+      .sub, .desc, .note { margin-inline: auto; }
+      .actions, .dots { justify-content: center; }
+      .scene-shell {
+        width: min(680px, 100%);
+        max-width: 92vw;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: 94vw; }
+      .eyebrow { font-size: .92rem; }
+      .note { font-size: .96rem; }
+      .scene-shell::before { inset: 10% 5% 10% 5%; }
+      .music { width: 52px; height: 52px; font-size: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="ambient" id="ambient"></div>
+    <div class="burst-layer" id="burstLayer"></div>
+    <div class="balloon-layer" id="balloonLayer"></div>
+
+    <main class="container">
+      <section class="left">
+        <div class="eyebrow">🎉 Birthday Greeting Page</div>
+        <h1>
+          Happy Birthday
+          <span class="name">Jose Florentino Jr.</span>
+        </h1>
+        <p class="sub">Wishing you joy, laughter, and an amazing celebration!</p>
+        <p class="desc">
+          Here’s a bright and playful birthday surprise made just for Jose — filled with cake,
+          gifts, sparkles, and cheerful party energy. Have a wonderful day packed with smiles,
+          fun moments, and sweet memories.
+        </p>
+        <div class="actions">
+          <button class="primary" id="celebrateBtn">Celebrate</button>
+          <button class="secondary" id="surpriseBtn">Birthday Surprise</button>
+        </div>
+        <div class="note" id="messageBox">🎂 Happy Birthday, Jose Florentino Jr.! May your day be colorful, exciting, and full of happy surprises.</div>
+        <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </section>
+
+      <section class="right" aria-label="Birthday illustration">
+        <div class="scene-shell">
+          <div class="star yellow s1">★</div>
+          <div class="star pink s2">★</div>
+          <div class="star pink s3">★</div>
+          <div class="star yellow s4">★</div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 700" role="img" aria-label="Cartoon birthday boy with cake and gifts">
+              <g class="gift-hover">
+                <g transform="translate(90 520) rotate(-10)">
+                  <rect x="0" y="30" width="130" height="110" rx="14" fill="#ffc928" stroke="#243042" stroke-width="4"/>
+                  <rect x="-6" y="8" width="142" height="36" rx="10" fill="#f6d34d" stroke="#243042" stroke-width="4"/>
+                  <rect x="58" y="10" width="14" height="130" fill="#f29dc8"/>
+                  <rect x="0" y="28" width="130" height="12" fill="#f29dc8"/>
+                  <path d="M57 4 C44 -22, 20 -12, 28 14 C40 22, 52 16, 57 4Z" fill="#fff4fa" stroke="#243042" stroke-width="4"/>
+                  <path d="M73 4 C86 -22, 110 -12, 102 14 C90 22, 78 16, 73 4Z" fill="#fff4fa" stroke="#243042" stroke-width="4"/>
+                </g>
+              </g>
+
+              <g class="gift-hover">
+                <g transform="translate(530 535) rotate(3)">
+                  <rect x="0" y="24" width="120" height="118" rx="14" fill="#1cc7eb" stroke="#243042" stroke-width="4"/>
+                  <rect x="-6" y="0" width="132" height="40" rx="10" fill="#10bde2" stroke="#243042" stroke-width="4"/>
+                  <rect x="53" y="0" width="14" height="142" fill="#6931e4"/>
+                  <rect x="0" y="24" width="120" height="12" fill="#6931e4"/>
+                  <path d="M52 -2 C38 -28, 14 -16, 25 10 C36 18, 48 12, 52 -2Z" fill="#f6f0ff" stroke="#243042" stroke-width="4"/>
+                  <path d="M68 -2 C82 -28, 106 -16, 95 10 C84 18, 72 12, 68 -2Z" fill="#f6f0ff" stroke="#243042" stroke-width="4"/>
+                </g>
+              </g>
+
+              <g class="cake-hover">
+                <ellipse cx="295" cy="645" rx="122" ry="22" fill="#17c4e8" opacity=".95"/>
+                <g transform="translate(180 420)">
+                  <rect x="10" y="120" width="185" height="92" rx="24" fill="#f7bf1d" stroke="#6a3f2f" stroke-width="4"/>
+                  <path d="M10 146 C20 156, 30 164, 40 146 C50 130, 60 162, 70 146 C80 132, 90 162, 100 146 C110 132, 120 162, 130 146 C140 132, 150 162, 160 146 C170 132, 180 162, 195 146 L195 170 L10 170Z" fill="#6a3f2f"/>
+                  <g transform="translate(35 52)">
+                    <rect x="0" y="0" width="155" height="90" rx="24" fill="#ff4fa3" stroke="#6a3f2f" stroke-width="4"/>
+                    <path d="M0 26 C10 36, 20 44, 30 26 C40 12, 50 42, 60 26 C70 12, 80 42, 90 26 C100 12, 110 42, 120 26 C130 12, 140 42, 155 26 L155 48 L0 48Z" fill="#6a3f2f"/>
+                    <circle cx="20" cy="14" r="2.4" fill="#ffd83a"/>
+                    <circle cx="44" cy="18" r="2.4" fill="#67c9f2"/>
+                    <circle cx="70" cy="12" r="2.4" fill="#ffd83a"/>
+                    <circle cx="96" cy="18" r="2.4" fill="#67c9f2"/>
+                    <circle cx="122" cy="12" r="2.4" fill="#ffd83a"/>
+                  </g>
+                  <g>
+                    <rect x="58" y="8" width="18" height="72" rx="8" fill="#17bdeb" stroke="#236381" stroke-width="3"/>
+                    <rect x="94" y="8" width="18" height="72" rx="8" fill="#17bdeb" stroke="#236381" stroke-width="3"/>
+                    <rect x="130" y="8" width="18" height="72" rx="8" fill="#17bdeb" stroke="#236381" stroke-width="3"/>
+                    <g id="flames">
+                      <path d="M67 -14 C56 0, 60 12, 67 17 C74 12, 78 0, 67 -14Z" fill="#ffc928"/>
+                      <path d="M103 -14 C92 0, 96 12, 103 17 C110 12, 114 0, 103 -14Z" fill="#ffc928"/>
+                      <path d="M139 -14 C128 0, 132 12, 139 17 C146 12, 150 0, 139 -14Z" fill="#ffc928"/>
+                    </g>
+                  </g>
+                  <g transform="translate(70 154)">
+                    <circle cx="0" cy="22" r="10" fill="#ff5ca7"/>
+                    <circle cx="78" cy="22" r="10" fill="#ff5ca7"/>
+                    <circle cx="18" cy="6" r="8" fill="#fff" stroke="#243042" stroke-width="3"/>
+                    <circle cx="60" cy="6" r="8" fill="#fff" stroke="#243042" stroke-width="3"/>
+                    <circle cx="18" cy="6" r="2.8" fill="#243042"/>
+                    <circle cx="60" cy="6" r="2.8" fill="#243042"/>
+                    <path d="M28 20 Q39 36 50 20" fill="none" stroke="#243042" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </g>
+
+              <g class="boy-hover" id="boyGroup">
+                <g transform="translate(340 115)">
+                  <path d="M18 0 L74 160 L130 0 Z" fill="#18bae6" stroke="#243042" stroke-width="4"/>
+                  <circle cx="45" cy="40" r="10" fill="#ffc928"/>
+                  <circle cx="94" cy="72" r="10" fill="#ffc928"/>
+                  <circle cx="72" cy="110" r="10" fill="#ffc928"/>
+                  <path d="M72 -18 C55 -40, 20 -24, 34 6 C48 18, 62 12, 72 -4 C82 12, 96 18, 110 6 C124 -24, 89 -40, 72 -18Z" fill="#ff5aa8" stroke="#243042" stroke-width="4"/>
+                </g>
+
+                <g id="armLeft" transform="translate(195 305) rotate(32)">
+                  <rect x="22" y="40" width="80" height="178" rx="28" fill="#20d0b2" stroke="#243042" stroke-width="4"/>
+                  <rect x="32" y="0" width="58" height="58" rx="22" fill="#f3a172" stroke="#243042" stroke-width="4"/>
+                  <path d="M46 14 Q34 26 38 42" fill="none" stroke="#243042" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M58 8 Q48 20 52 38" fill="none" stroke="#243042" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <g transform="translate(430 304) rotate(-32)">
+                  <rect x="22" y="40" width="80" height="178" rx="28" fill="#20d0b2" stroke="#243042" stroke-width="4"/>
+                  <rect x="32" y="0" width="58" height="58" rx="22" fill="#f3a172" stroke="#243042" stroke-width="4"/>
+                  <path d="M46 14 Q34 26 38 42" fill="none" stroke="#243042" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M58 8 Q48 20 52 38" fill="none" stroke="#243042" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <g transform="translate(250 200)">
+                  <ellipse cx="118" cy="82" rx="92" ry="110" fill="#f3a172" stroke="#243042" stroke-width="4"/>
+                  <ellipse cx="20" cy="100" rx="18" ry="28" fill="#f3a172" stroke="#243042" stroke-width="4"/>
+                  <ellipse cx="216" cy="100" rx="18" ry="28" fill="#f3a172" stroke="#243042" stroke-width="4"/>
+
+                  <g fill="#6b3f2f" stroke="#94593f" stroke-width="4">
+                    <circle cx="56" cy="34" r="42"/>
+                    <circle cx="97" cy="24" r="48"/>
+                    <circle cx="141" cy="24" r="48"/>
+                    <circle cx="182" cy="38" r="42"/>
+                    <circle cx="40" cy="76" r="38"/>
+                    <circle cx="118" cy="66" r="48"/>
+                    <circle cx="196" cy="76" r="38"/>
+                  </g>
+
+                  <g>
+                    <ellipse id="eyeLeft" cx="73" cy="110" rx="28" ry="34" fill="#fff" stroke="#243042" stroke-width="4"/>
+                    <ellipse id="eyeRight" cx="163" cy="110" rx="28" ry="34" fill="#fff" stroke="#243042" stroke-width="4"/>
+                    <circle cx="73" cy="114" r="18" fill="#222"/>
+                    <circle cx="163" cy="114" r="18" fill="#222"/>
+                    <circle cx="65" cy="106" r="5" fill="#fff"/>
+                    <circle cx="155" cy="106" r="5" fill="#fff"/>
+                    <path d="M46 84 Q60 74 72 84" fill="none" stroke="#243042" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M164 84 Q176 74 190 84" fill="none" stroke="#243042" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+
+                  <ellipse cx="44" cy="158" rx="18" ry="18" fill="#ea7857"/>
+                  <ellipse cx="192" cy="158" rx="18" ry="18" fill="#ea7857"/>
+                  <path d="M118 124 q8 12 0 24" fill="none" stroke="#ec6f4e" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M92 182 Q118 204 144 182" fill="#fff2ef" stroke="#243042" stroke-width="4"/>
+                  <line x1="118" y1="182" x2="118" y2="202" stroke="#243042" stroke-width="4"/>
+                  <path d="M104 74 q-12 -10 -22 0" fill="none" stroke="#94593f" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M132 74 q12 -10 22 0" fill="none" stroke="#94593f" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <g transform="translate(336 404)">
+                  <rect x="0" y="0" width="54" height="52" rx="18" fill="#f3a172" stroke="#243042" stroke-width="4"/>
+                </g>
+
+                <g transform="translate(184 432)">
+                  <path d="M84 0 H248 L304 274 H28 Z" fill="#20d0b2" stroke="#243042" stroke-width="4"/>
+                  <path d="M120 20 H212 L244 274 H88 Z" fill="#ff4fa3"/>
+                  <path d="M98 28 L82 274" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 12"/>
+                  <path d="M214 28 L230 274" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 12"/>
+                  <circle cx="110" cy="72" r="18" fill="#fff"/>
+                  <circle cx="202" cy="72" r="18" fill="#fff"/>
+                  <path d="M128 100 H184 C184 142 178 160 156 160 C134 160 128 142 128 100Z" fill="#cf237b"/>
+                </g>
+
+                <g transform="translate(248 620)">
+                  <path d="M28 0 H94 V68 H10 Z" fill="#ff4fa3" stroke="#243042" stroke-width="4"/>
+                  <rect x="0" y="64" width="96" height="24" rx="12" fill="#243042"/>
+                </g>
+                <g transform="translate(368 620)">
+                  <path d="M10 0 H76 V68 H0 Z" fill="#ff4fa3" stroke="#243042" stroke-width="4"/>
+                  <rect x="0" y="64" width="96" height="24" rx="12" fill="#243042"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer">Made with cake, gifts, and celebration for Jose Florentino Jr. 🎈</div>
+    <button class="music" id="musicBtn" aria-label="Toggle birthday music">🔊</button>
+  </div>
+
+  <script>
+    const ambient = document.getElementById('ambient');
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const messageBox = document.getElementById('messageBox');
+    const burstLayer = document.getElementById('burstLayer');
+    const balloonLayer = document.getElementById('balloonLayer');
+    const musicBtn = document.getElementById('musicBtn');
+    const armLeft = document.getElementById('armLeft');
+    const eyeLeft = document.getElementById('eyeLeft');
+    const eyeRight = document.getElementById('eyeRight');
+    const flames = document.getElementById('flames');
+
+    const palette = ['#ff5aa8','#67c9f2','#ffc93a','#20d0b2','#7480d8','#ffffff'];
+    const messages = [
+      '🎁 Surprise! Wishing you an unforgettable birthday full of laughter, fun, and bright moments.',
+      '🌟 Jose, may this year bring you more joy, more adventures, and many reasons to smile.',
+      '🎂 Happy Birthday! Hope your special day is packed with cake, gifts, and awesome memories.',
+      '🎈 Celebrate big today, Jose Florentino Jr. — this day is all yours.'
+    ];
+
+    function addAmbient() {
+      const type = Math.random() > 0.45 ? 'confetti' : 'spark';
+      const el = document.createElement('span');
+      el.className = type;
+      el.style.left = (Math.random() * 100) + 'vw';
+      el.style.top = (6 + Math.random() * 84) + 'vh';
+      if (type === 'confetti') {
+        el.style.background = palette[Math.floor(Math.random() * palette.length)];
+        el.style.transform = `rotate(${Math.random() * 180}deg)`;
+        el.style.opacity = 0.55;
+      }
+      ambient.appendChild(el);
+      setTimeout(() => el.remove(), 9000);
+    }
+
+    for (let i = 0; i < 16; i++) addAmbient();
+    setInterval(addAmbient, 700);
+
+    function confettiBurst(count = 90) {
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'burst-piece';
+        piece.style.left = (Math.random() * 100) + 'vw';
+        piece.style.width = (6 + Math.random() * 8) + 'px';
+        piece.style.height = (10 + Math.random() * 10) + 'px';
+        piece.style.background = palette[Math.floor(Math.random() * palette.length)];
+        piece.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+        piece.style.animationDelay = (Math.random() * 0.2) + 's';
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        burstLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 5600);
+      }
+    }
+
+    function balloons(count = 10) {
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement('span');
+        b.className = 'balloon';
+        const size = 34 + Math.random() * 22;
+        b.style.width = size + 'px';
+        b.style.height = (size * 1.2) + 'px';
+        b.style.left = (4 + Math.random() * 92) + 'vw';
+        b.style.background = palette[Math.floor(Math.random() * (palette.length - 1))];
+        b.style.animationDuration = (5 + Math.random() * 3) + 's';
+        b.style.animationDelay = (Math.random() * 0.8) + 's';
+        b.style.setProperty('--drift', ((Math.random() * 120) - 60).toFixed(0) + 'px');
+        balloonLayer.appendChild(b);
+        setTimeout(() => b.remove(), 9000);
+      }
+    }
+
+    function waveArm() {
+      armLeft.animate([
+        { transform: 'translate(195px, 305px) rotate(32deg)' },
+        { transform: 'translate(195px, 305px) rotate(42deg)' },
+        { transform: 'translate(195px, 305px) rotate(32deg)' }
+      ], { duration: 1600, easing: 'ease-in-out' });
+    }
+
+    function blinkEyes() {
+      [eyeLeft, eyeRight].forEach(eye => {
+        eye.animate([
+          { transform: 'scaleY(1)' },
+          { transform: 'scaleY(0.08)' },
+          { transform: 'scaleY(1)' }
+        ], { duration: 180, easing: 'ease-in-out' });
+      });
+    }
+
+    setInterval(blinkEyes, 4200);
+    setInterval(waveArm, 4800);
+
+    function glowFlames() {
+      flames.animate([
+        { opacity: 1, transform: 'translateY(0px) scale(1)' },
+        { opacity: .86, transform: 'translateY(-1px) scale(1.05)' },
+        { opacity: 1, transform: 'translateY(0px) scale(1)' }
+      ], { duration: 650, iterations: 2, easing: 'ease-in-out' });
+    }
+
+    celebrateBtn.addEventListener('click', () => {
+      confettiBurst(130);
+      balloons(14);
+      glowFlames();
+      waveArm();
+      messageBox.textContent = '🥳 It’s time to celebrate! Happy Birthday, Jose Florentino Jr. — wishing you joy, laughter, cake, and an amazing year ahead.';
+    });
+
+    surpriseBtn.addEventListener('click', () => {
+      messageBox.textContent = messages[Math.floor(Math.random() * messages.length)];
+      confettiBurst(55);
+      glowFlames();
+    });
+
+    let audioCtx = null;
+    let playing = false;
+    let tuneInterval = null;
+
+    function startTune() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523.25, 523.25, 587.33, 523.25, 698.46, 659.25];
+      let idx = 0;
+      tuneInterval = setInterval(() => {
+        if (!playing) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notes[idx % notes.length];
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.36);
+        idx++;
+      }, 420);
+    }
+
+    function stopTune() {
+      clearInterval(tuneInterval);
+      tuneInterval = null;
+    }
+
+    musicBtn.addEventListener('click', async () => {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      playing = !playing;
+      musicBtn.textContent = playing ? '🎵' : '🔊';
+      if (playing && !tuneInterval) startTune();
+      if (!playing) stopTune();
+    });
+
+    setTimeout(() => {
+      confettiBurst(35);
+      balloons(5);
+    }, 700);
+  </script>
+</body>
+</html>
